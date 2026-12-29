@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> بیایید با هم به دنیای سنگ‌ها بریم</title>
+<style>
+:root{--ink:#30204c;--purple:#321b4b;--aqua:#bceee7;--mint:#d9f7ef;--yellow:#ffd43b;--white:#fff;--text:#302b35}
+*{box-sizing:border-box}body{margin:0;background:#241238;color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.app{max-width:760px;margin:auto;padding:14px 14px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;padding:6px 4px 14px}.brand{font-weight:bold;font-size:17px}.counter{background:#4b3264;border-radius:20px;padding:8px 12px;font-size:13px}
+.slide{min-height:690px;border-radius:28px;overflow:hidden;position:relative;padding:22px 18px 24px;background:linear-gradient(160deg,#c8f2eb,#a5ddd7 65%,#8bc9c5);box-shadow:0 8px 0 #12091d;text-align:center}
+.slide:before,.slide:after{content:"";position:absolute;left:-10%;width:120%;height:130px;border-radius:50%;background:#7abbb6;opacity:.35;z-index:0}.slide:before{bottom:100px;transform:rotate(-5deg)}.slide:after{bottom:55px;left:25%;background:#5da6a2;opacity:.22}
+.content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-height:640px}
+.tag{display:inline-block;background:#fff;color:var(--ink);font-weight:bold;border-radius:30px;padding:10px 22px;box-shadow:0 5px 0 #b5c8c3;margin:0 auto 15px}
+.hero{font-size:82px;margin:12px 0 0;filter:drop-shadow(0 6px 3px #527b7955)}
+h1{font-size:clamp(29px,7vw,43px);line-height:1.55;color:#321b4b;text-shadow:2px 3px 0 #fff;margin:12px 0}
+h2{font-size:25px;color:#321b4b;margin:8px 0 12px}
+.sub{font-size:18px;line-height:2;margin:5px 0 12px}
+.info{background:#ffffffdf;border:2px solid #fff;border-radius:20px;padding:16px 17px;width:100%;font-size:17px;line-height:2;box-shadow:0 6px 0 #a9c5c1;margin-top:12px;text-align:right}
+.info strong{color:#4d2b69}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:13px}
+.example{background:#fff;border-radius:16px;padding:10px 5px;box-shadow:0 4px 0 #b8c9c4;font-weight:bold;color:#38234e;font-size:14px}
+.example span{display:block;font-size:32px;margin-bottom:4px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;width:100%}
+.nav{border:0;border-radius:17px;background:var(--yellow);color:#341d4c;font-size:25px;font-weight:bold;width:62px;height:58px;box-shadow:0 5px 0 #d9a900;cursor:pointer}
+.nav:disabled{opacity:.45;cursor:default}
+.progress{height:11px;background:#563d68;border-radius:20px;overflow:hidden;flex:1}.progress>i{display:block;height:100%;width:0;background:#ffd43b;transition:width .25s}
+.dots{font-size:13px;color:#fff;margin-top:12px}
+.quiz{width:100%;display:grid;gap:10px;margin-top:10px}.choice{border:2px solid #56336c;background:#fff;color:#332047;border-radius:16px;padding:13px;font:bold 17px Tahoma;box-shadow:0 4px 0 #b8c9c4;cursor:pointer}.choice.good{background:#d7f6d6;border-color:#4b9d5a}.choice.bad{background:#ffe0dc;border-color:#d36d63}.choice:disabled{cursor:default}
+.feedback{background:#fff;border-radius:16px;padding:12px;margin-top:13px;line-height:1.9;min-height:58px;width:100%;font-size:15px}
+.startbox{background:#ffffffdd;border-radius:20px;padding:16px;width:100%;margin-top:15px;text-align:right;line-height:2}
+.startbox p{margin:5px 0}.startbtn{border:0;background:#ffd43b;color:#321b4b;border-radius:16px;padding:14px 24px;font:bold 18px Tahoma;box-shadow:0 5px 0 #d3a600;cursor:pointer;margin-top:15px}
+.credit{color:#fff;text-align:center;font-size:13px;line-height:1.9;padding:16px 5px 0}
+.small{font-size:13px;color:#51465b;line-height:1.8}
+@media(max-width:420px){.slide{padding:18px 14px;min-height:680px}.content{min-height:630px}.hero{font-size:72px}.info{font-size:15px;padding:13px}.example{font-size:12px}.nav{width:54px;height:53px}}
+</style></head>
+<body><main class="app">
+<div class="top"><div class="brand">🪨 یک ماجراجویی علمی </div><div class="counter" id="counter">آموزش ۱ از ۶</div></div>
+<section class="slide"><div class="content" id="content"></div></section>
+<div class="credit">تهیه‌شده توسط <b>یگانه گنجی</b> | پایه چهارم دبستان<br>دبستان دخترانه غیرانتفاعی سما</div>
+</main>
+<script>
+const lessons=[
+{tag:"به دنیای سنگ‌ها خوش آمدید",emoji:"🌍",title:"سنگ‌ها همه‌جا هستند!",sub:"دوستهای خوبم، آماده‌اید با هم زمین‌شناس شویم؟",body:"سنگ‌ها را در کوه‌ها، کنار رودخانه‌ها، ساحل دریا، جاده‌ها و حتی در ساختمان‌ها می‌بینیم. سنگ‌ها از مواد طبیعی زمین ساخته شده‌اند و شکل و رنگ‌های گوناگونی دارند.",cards:[["⛰️","کوه‌ها"],["🏖️","ساحل دریا"],["🏠","ساختمان‌ها"]]},
+{tag:"گروه اول",emoji:"🌋",title:"سنگ‌های آذرین",sub:"سنگ‌هایی که از مواد مذاب به وجود می‌آیند",body:"درون زمین مواد بسیار داغ و روانی وجود دارد که به آن «ماگما» می‌گویند. وقتی ماگما سرد و سفت شود، سنگ آذرین ساخته می‌شود. اگر مواد مذاب از آتشفشان بیرون بیاید، «گدازه» نام دارد و با سرد شدن آن هم سنگ آذرین تشکیل می‌شود.",cards:[["🪨","گرانیت"],["🌑","بازالت"],["🌋","گدازه سردشده"]]},
+{tag:"گروه دوم",emoji:"🏞️",title:"سنگ‌های رسوبی",sub:"سنگ‌هایی که از لایه‌های رسوب ساخته می‌شوند",body:"باد و آب تکه‌های ریز سنگ و خاک را جابه‌جا می‌کنند. این ذرات در جاهایی مثل بستر رودخانه و دریا ته‌نشین می‌شوند و لایه‌لایه روی هم قرار می‌گیرند. با گذشت زمان، لایه‌ها فشرده و به هم چسبیده می‌شوند و سنگ رسوبی می‌سازند.",cards:[["🏜️","ماسه‌سنگ"],["🐚","سنگ آهک"],["🧱","لایه‌های رسوب"]]},
+{tag:"گروه سوم",emoji:"🔥",title:"سنگ‌های دگرگونی",sub:"سنگ‌هایی که با گرما و فشار تغییر می‌کنند",body:"بعضی سنگ‌ها در ژرفای زمین زیر گرما و فشار زیاد قرار می‌گیرند. آن‌ها بدون اینکه کاملاً ذوب شوند، تغییر می‌کنند و سنگ دگرگونی به وجود می‌آید. برای نمونه، سنگ آهک می‌تواند به سنگ مرمر تبدیل شود.",cards:[["🏛️","مرمر"],["🪨","سنگ لوح"],["🔥","گرما و فشار"]]},
+{tag:"سنگ‌ها کجا به کار می‌روند؟",emoji:"🏗️",title:"سنگ‌ها در زندگی ما",sub:"از طبیعت تا خانه و شهر",body:"از سنگ‌ها برای ساختن خانه، پل، جاده، پله و مجسمه استفاده می‌کنیم. بعضی سنگ‌ها مانند مرمر برای نمای ساختمان و مجسمه‌سازی به کار می‌روند. شن و ماسه هم در ساخت‌وساز کاربرد دارند.",cards:[["🛣️","راه‌سازی"],["🏠","ساختمان"],["🗿","مجسمه"]]},
+{tag:"جمع‌بندی",emoji:"🔄",title:"سه راه برای ساخته‌شدن سنگ‌ها",sub:"این سه نکته را به خاطر بسپار!",body:"آذرین: سرد شدن مواد مذاب. رسوبی: جمع شدن، فشرده شدن و چسبیدن رسوبات. دگرگونی: تغییر سنگ بر اثر گرما و فشار. سنگ‌ها در طبیعت طی زمان بسیار طولانی تشکیل می‌شوند و ممکن است تغییر کنند.",cards:[["🌋","آذرین"],["🏞️","رسوبی"],["🔥","دگرگونی"]]}
+];
+const quiz=[
+{q:"سنگ آذرین چگونه تشکیل می‌شود؟",a:["با سرد شدن مواد مذاب","با چسبیدن دانه‌های ماسه","با تغییر سنگ زیر فشار"],c:0,why:"درست است! مواد مذاب پس از سرد شدن و سفت شدن، سنگ آذرین می‌سازند."},
+{q:"کدام مورد نمونه سنگ رسوبی است؟",a:["گرانیت","ماسه‌سنگ","مرمر"],c:1,why:"آفرین! ماسه‌سنگ از دانه‌های ماسه‌ای ساخته می‌شود که فشرده و به هم چسبیده‌اند."},
+{q:"سنگ دگرگونی بر اثر چه چیزی تغییر می‌کند؟",a:["نور خورشید","باد ملایم","گرما و فشار زیاد"],c:2,why:"آفرین! گرما و فشار زیاد درون زمین می‌تواند سنگ‌های قبلی را دگرگون کند."},
+{q:"سنگ مرمر از تغییر کدام سنگ به وجود می‌آید؟",a:["سنگ آهک","بازالت","ماسه‌سنگ"],c:0,why:"درست است! سنگ آهک بر اثر گرما و فشار می‌تواند به مرمر تبدیل شود."},
+{q:"رسوبات بیشتر در کجا جمع می‌شوند؟",a:["روی ابرها","بستر رودخانه‌ها و دریاها","داخل آتش"],c:1,why:"آفرین! آب ذرات را جابه‌جا می‌کند و آن‌ها در بستر رودخانه‌ها، دریاها و جاهای دیگر ته‌نشین می‌شوند."}
+];
+let page=0,qi=0,score=0,answered=false;
+const content=document.getElementById('content');
+function fa(n){return String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function render(){
+ document.getElementById('counter').textContent=page<lessons.length?`آموزش ${fa(page+1)} از ${fa(lessons.length)}`:`آزمون ${fa(qi+1)} از ${fa(quiz.length)}`;
+ if(page<lessons.length){let l=lessons[page];content.innerHTML=`<div class="tag">${l.tag}</div><div class="hero">${l.emoji}</div><h1>${l.title}</h1><h2>${l.sub}</h2><div class="info">${l.body}</div><div class="examples">${l.cards.map(c=>`<div class="example"><span>${c[0]}</span>${c[1]}</div>`).join('')}</div><div class="controls"><button class="nav" onclick="move(-1)" ${page===0?'disabled':''}>⏮</button><div class="progress"><i style="width:${(page+1)/(lessons.length+quiz.length)*100}%"></i></div><button class="nav" onclick="move(1)">⏭</button></div><div class="dots">برای ادامه، دکمه بعدی را بزن.</div>`}
+ else if(qi<quiz.length){let q=quiz[qi];content.innerHTML=`<div class="tag">آزمون زمین‌شناس کوچک ⭐</div><div class="hero">🧠</div><h1>یادگیری‌ات را امتحان کن!</h1><h2>${q.q}</h2><div class="quiz">${q.a.map((a,i)=>`<button class="choice" onclick="answer(${i})">${a}</button>`).join('')}</div><div class="feedback" id="feedback">یکی از پاسخ‌ها را انتخاب کن.</div><div class="controls"><button class="nav" onclick="backToLesson()">↶</button><div class="progress"><i style="width:${(lessons.length+qi+1)/(lessons.length+quiz.length)*100}%"></i></div><button class="nav" id="nextq" onclick="nextQuiz()" disabled>⏭</button></div><div class="dots">امتیاز: ${fa(score)} از ${fa(quiz.length)}</div>`}
+ else{content.innerHTML=`<div class="tag">پایان ماجراجویی</div><div class="hero">🏆</div><h1>آفرین دوستم!</h1><h2>تو یک زمین‌شناس کوچک هستی.</h2><div class="info" style="text-align:center">امتیاز تو: <strong>${fa(score)} از ${fa(quiz.length)}</strong> ⭐<br>${score>=4?'بسیار عالی! انواع سنگ‌ها و روش تشکیل آن‌ها را خوب یاد گرفتی.':'آفرین به تلاشت! درس‌ها را یک بار دیگر مرور کن و دوباره آزمون بده.'}</div><button class="startbtn" onclick="restart()">شروع دوباره 🔄</button>`}
+}
+function move(d){page=Math.max(0,Math.min(lessons.length,page+d));render()}
+function answer(i){if(answered)return;answered=true;let q=quiz[qi],buttons=[...document.querySelectorAll('.choice')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('good')});if(i===q.c){score++;document.getElementById('feedback').innerHTML='⭐ پاسخ درست است! '+q.why}else{buttons[i].classList.add('bad');document.getElementById('feedback').innerHTML='پاسخ درست: <b>'+q.a[q.c]+'</b><br>'+q.why}document.getElementById('nextq').disabled=false}
+function nextQuiz(){if(!answered)return;qi++;answered=false;render()}
+function backToLesson(){page=lessons.length-1;render()}
+function restart(){page=0;qi=0;score=0;answered=false;render()}
+render();
+</script></body></html>
